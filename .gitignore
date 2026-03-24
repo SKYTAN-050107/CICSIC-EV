@@ -14,3 +14,4 @@ data/toyota/
 **/*.pkl
 **/*.npy
 **/*.npz
+.vercel
