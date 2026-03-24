@@ -8,7 +8,6 @@ export default function Navbar() {
 
   return (
     <nav className="navbar">
-      <div className="nav-brand">Secure EV Analytics</div>
       <div className="nav-links">
         {role !== 'Insurance Enterprise' ? (
           <>

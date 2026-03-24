@@ -103,7 +103,7 @@ a:hover { text-decoration: underline; }
   transform: translateX(-50%);
   z-index: 5;
   margin: 0 auto;
-  width: min(1060px, calc(100% - 48px));
+  width: fit-content;
   border-radius: 20px;
   backdrop-filter: blur(18px);
   background: transparent;
