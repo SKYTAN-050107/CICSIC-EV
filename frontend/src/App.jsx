@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar'
+import TopBar from './components/TopBar'
 import { useAuth } from './context/AuthContext'
 import { useEvConnection } from './context/EvConnectionContext'
 import Login from './pages/Login'
@@ -56,6 +57,7 @@ export default function App() {
           <Protected>
             <div className="app-shell">
               <div className="site-title-top-left">EV Battery Health</div>
+              <TopBar />
               <Navbar />
               <div className="app-content">
                 <Routes>

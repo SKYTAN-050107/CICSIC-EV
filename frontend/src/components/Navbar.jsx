@@ -1,17 +1,10 @@
 import { NavLink } from 'react-router-dom'
-import { useEffect, useState } from 'react'
-import { gateway } from '../api/gateway'
 import { useAuth } from '../context/AuthContext'
 import { useEvConnection } from '../context/EvConnectionContext'
 
 export default function Navbar() {
   const { role, logout } = useAuth()
-  const { isConnected, vehicleId, disconnectVehicle } = useEvConnection()
-  const [source, setSource] = useState('api')
-
-  useEffect(() => {
-    gateway.health().then((res) => setSource(res.__source || 'api'))
-  }, [])
+  const { isConnected, disconnectVehicle } = useEvConnection()
 
   return (
     <nav className="navbar">
@@ -35,12 +28,24 @@ export default function Navbar() {
             {isConnected && <NavLink className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} to="/insurance">Insurance</NavLink>}
           </>
         )}
+        
+        {isConnected && (
+            <button 
+              className="button ghost" 
+              onClick={disconnectVehicle}
+              style={{ padding: '6px 12px', fontSize: '0.8rem', whiteSpace: 'nowrap', border: '1px solid rgba(255,255,255,0.1)', marginLeft: '12px' }}
+            >
+              Disconnect
+            </button>
+          )}
+          <button 
+            className="button" 
+            onClick={logout}
+            style={{ padding: '6px 12px', fontSize: '0.8rem', marginLeft: '8px' }}
+          >
+            Logout
+          </button>
       </div>
-      <span className={`badge ${source}`}>{source.toUpperCase()}</span>
-      <span className={`badge ${isConnected ? 'api' : 'mock'}`}>{isConnected ? `EV: ${vehicleId}` : 'EV: DISCONNECTED'}</span>
-      <span className="nav-spacer">Role: {role}</span>
-      {isConnected && <button className="button ghost" onClick={disconnectVehicle}>Disconnect EV</button>}
-      <button className="button" onClick={logout}>Logout</button>
     </nav>
   )
 }
