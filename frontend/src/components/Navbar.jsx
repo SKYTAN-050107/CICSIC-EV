@@ -16,7 +16,6 @@ export default function Navbar() {
   return (
     <nav className="navbar">
       <div className="nav-brand">Secure EV Analytics</div>
-      
       <div className="nav-links">
         {role !== 'Insurance Enterprise' ? (
           <>
@@ -37,14 +36,11 @@ export default function Navbar() {
           </>
         )}
       </div>
-
-      <div className="nav-actions">
-        <span className={`badge ${source}`}>{source.toUpperCase()}</span>
-        <span className={`badge ${isConnected ? 'api' : 'mock'}`}>{isConnected ? `EV: ${vehicleId}` : 'EV: DISCONNECTED'}</span>
-        <span className="nav-spacer">Role: {role}</span>
-        {isConnected && <button className="button ghost" onClick={disconnectVehicle}>Disconnect</button>}
-        <button className="button" onClick={logout}>Logout</button>
-      </div>
+      <span className={`badge ${source}`}>{source.toUpperCase()}</span>
+      <span className={`badge ${isConnected ? 'api' : 'mock'}`}>{isConnected ? `EV: ${vehicleId}` : 'EV: DISCONNECTED'}</span>
+      <span className="nav-spacer">Role: {role}</span>
+      {isConnected && <button className="button ghost" onClick={disconnectVehicle}>Disconnect EV</button>}
+      <button className="button" onClick={logout}>Logout</button>
     </nav>
   )
 }
