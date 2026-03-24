@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Raw Toyota TRI battery files (do not commit)
+data/toyota/
+**/*_batchdata_updated_struct_errorcorrect.mat
+
+# Generated large data artifacts
+**/*.pkl
+**/*.npy
+**/*.npz
