@@ -32,9 +32,7 @@ export default function BatteryDetail() {
   return (
     <main className="page">
       <h2 className="page-title">Battery Detail: {id}</h2>
-      <div className="toolbar">
-        <span className={`badge ${source}`}>Data Source: {source.toUpperCase()}</span>
-      </div>
+        <p className="page-subtitle">Comprehensive analysis of battery performance, diagnostics, and risk assessment.</p>
       {history && (
         <div className="stack">
           <SOHChart soh={history.SOH} />

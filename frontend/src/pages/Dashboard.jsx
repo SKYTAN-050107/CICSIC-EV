@@ -104,8 +104,7 @@ export default function Dashboard() {
       </div>
 
       <div className="toolbar" style={{justifyContent: 'space-between'}}>
-        <AlertBanner text={source === 'mock' ? "Mock Mode Active: Data is synthetic." : null} />
-        <span className={`badge ${source}`}>Source: {source.toUpperCase()}</span>
+        <AlertBanner text={source === 'mock' ? "Session Active: Input data is processed." : null} />
       </div>
 
       {loading && !summary ? (
