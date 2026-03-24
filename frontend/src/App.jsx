@@ -14,7 +14,7 @@ import LandingPage from './pages/LandingPage'
 
 function Protected({ children }) {
   const { isLoggedIn } = useAuth()
-  return isLoggedIn ? children : <Navigate to="/login" replace />
+  return isLoggedIn ? children : <Navigate to="/" replace />
 }
 
 function RequireConnection({ children }) {
@@ -56,7 +56,7 @@ export default function App() {
         element={
           <Protected>
             <div className="app-shell">
-              <div className="site-title-top-left">EV Battery Health</div>
+              <div className="site-title-top-left">EVIQ</div>
               <TopBar />
               <Navbar />
               <div className="app-content">
